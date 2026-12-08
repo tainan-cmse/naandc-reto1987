@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
 <style>
-:root{--paper:#F2F3EF;--ink:#1C2224;--panel:#FFFFFF;--line:#D6DAD3;--muted:#5B6568;--wood:#B07A35;--warn:#B3412A;--warn-soft:#F6E2DC;
+:root{--paper:#F2F3EF;--ink:#1C2224;--panel:#FFFFFF;--line:#D6DAD3;--muted:#5B6568;--wood:#B07A35;--warn:#B3412A;--warn-soft:#F6E2DC;--ok:#2F7D4F;--wood-soft:#EBD9BC;
 --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151819;--ink:#E5E8E3;--panel:#1D2123;--line:#2F3538;--muted:#9BA5A7;--wood:#D19C55;--warn:#E5806A;--warn-soft:#3A2420}}
-:root[data-theme="dark"]{--paper:#151819;--ink:#E5E8E3;--panel:#1D2123;--line:#2F3538;--muted:#9BA5A7;--wood:#D19C55;--warn:#E5806A;--warn-soft:#3A2420}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151819;--ink:#E5E8E3;--panel:#1D2123;--line:#2F3538;--muted:#9BA5A7;--wood:#D19C55;--warn:#E5806A;--warn-soft:#3A2420;--ok:#5FB585;--wood-soft:#4A3A25}}
+:root[data-theme="dark"]{--paper:#151819;--ink:#E5E8E3;--panel:#1D2123;--line:#2F3538;--muted:#9BA5A7;--wood:#D19C55;--warn:#E5806A;--warn-soft:#3A2420;--ok:#5FB585;--wood-soft:#4A3A25}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;margin:0}
 main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
@@ -32,6 +32,7 @@ ul{padding-left:1.2em;margin:8px 0}
 li{margin:4px 0}
 .note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px;margin:12px 0}
 .note b{color:var(--warn)}
+.thanks{background:var(--wood-soft);border-left:4px solid var(--wood);padding:10px 14px;border-radius:4px;margin:12px 0;font-weight:700}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
 .figs.one{grid-template-columns:minmax(0,420px)}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -43,6 +44,20 @@ figcaption{font-size:13px;color:var(--muted);padding:8px 10px}
 .bag .kg{font-family:var(--mono);color:var(--wood);font-size:14px}
 .bag p{margin:6px 0 0;font-size:14px}
 @media (max-width:640px){.bags{grid-template-columns:1fr}}
+.rolls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.roll{padding:0 0 8px}.roll figcaption{padding:10px 12px 0;font-size:14px;color:var(--ink)}
+.roll .tag{display:inline-block;font-weight:700;margin-right:8px;padding:1px 8px;border-radius:999px;color:#fff}
+.roll.ok{border:2px solid var(--ok)}.roll.ok .tag{background:var(--ok)}
+.roll.no{border:2px solid var(--warn)}.roll.no .tag{background:var(--warn)}
+.roll svg{display:block;width:100%;height:auto}
+.cl{fill:var(--wood-soft);stroke:var(--wood);stroke-width:2}.cl2{fill:var(--wood-soft);stroke:var(--wood);stroke-width:2;opacity:.85}
+.ghost{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.rl{fill:var(--wood);stroke:var(--ink);stroke-width:1.5}.re{fill:var(--wood-soft);stroke:var(--ink);stroke-width:1.5}
+.ar{fill:none;stroke:var(--ok);stroke-width:3}.ar2{fill:none;stroke:var(--warn);stroke-width:3}
+.ahf{fill:var(--ok)}.ahb{fill:var(--warn)}
+.bd{fill:none;stroke:var(--warn);stroke-width:3}
+.lb{font-family:var(--body);font-size:15px;font-weight:700;fill:var(--ok)}.lb.bad{fill:var(--warn)}
+@media (max-width:520px){.rolls{grid-template-columns:1fr}}
 footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -78,23 +93,41 @@ footer{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid va
   </tbody>
 </table></div>
 
-<h2><span class="n">3</span>展布固定方式</h2>
+<h2><span class="n">3</span>展布卸下方式</h2>
 <ul>
-  <li>這組<b>不用磁鐵</b>：展布<b>上方用扣環</b>、<b>下方用束帶</b>固定在木框上。</li>
-  <li>布面上下有車隧道（縫成套管）。</li>
-  <li>束帶可以重複使用：撤展時解開收好，不要剪斷。</li>
+  <li>束帶可以重複使用：撤展時解開收好，無需剪斷。</li>
 </ul>
-<p class="note"><b>撤展要預留時間</b>：要一張一張拆扣環、解束帶，收納比較花時間。</p>
-<div class="figs one">
-  <figure><img src="img/pack-fix.jpg" alt="展布掛在木框上，上方用扣環、下方用束帶固定" loading="lazy"><figcaption>上扣環、下束帶</figcaption></figure>
-</div>
+<p class="thanks">謝謝老師們，辛苦了！</p>
 
 <h2><span class="n">4</span>布面收納</h2>
 <ul>
-  <li>布面要<b>一卷一卷分開捲</b>，不要摺，避免皺摺。</li>
+  <li>展布面<b>一卷一卷分開捲，從頭捲到尾</b>，避免皺摺。</li>
   <li>印刷面朝內或朝外捲都可以。</li>
   <li>捲好後裝入 2 個畫筒，放進第 2 袋。</li>
 </ul>
+<div class="rolls">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahf"/></marker>
+    <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahb"/></marker>
+  </defs></svg>
+  <figure class="roll ok"><figcaption><span class="tag">✓ 正確</span>攤平，從一端捲到另一端</figcaption><svg viewBox="0 0 320 150" role="img" aria-label="正確：展布攤平，從一端捲到另一端">
+  <rect class="cl" x="96" y="38" width="200" height="64" rx="2"/>
+  <rect class="rl" x="64" y="32" width="38" height="76" rx="19"/>
+  <ellipse class="re" cx="83" cy="32" rx="19" ry="6"/>
+  <path class="ar" d="M286 126 H112" marker-end="url(#ah)"/>
+  <text class="lb" x="200" y="144" text-anchor="middle">從頭捲到尾</text>
+</svg></figure>
+  <figure class="roll no"><figcaption><span class="tag">✕ 錯誤</span>中間對摺後再開始捲</figcaption><svg viewBox="0 0 320 150" role="img" aria-label="錯誤：展布先從中間對摺，再開始捲，會留下摺痕">
+  <rect class="cl" x="96" y="38" width="100" height="64" rx="2"/>
+  <rect class="cl2" x="104" y="44" width="100" height="64" rx="2"/>
+  <path class="bd" d="M204 44 l-6 8 l6 8 l-6 8 l6 8 l-6 8 l6 8 l-6 8"/>
+  <path class="ar2" d="M292 70 C 292 20, 230 14, 212 34" marker-end="url(#ah2)"/>
+  <rect class="ghost" x="204" y="44" width="88" height="64" rx="2"/>
+  <rect class="rl" x="64" y="32" width="38" height="76" rx="19"/>
+  <ellipse class="re" cx="83" cy="32" rx="19" ry="6"/>
+  <text class="lb bad" x="248" y="132" text-anchor="middle">中間對摺 → 摺痕</text>
+</svg></figure>
+</div>
 
 <h2><span class="n">5</span>搬運</h2>
 <ul>
