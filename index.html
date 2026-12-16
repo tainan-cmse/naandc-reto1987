@@ -124,7 +124,7 @@ h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
 .u1-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px 40px;align-items:start}
 .u1 .pin{color:var(--neon)} .u1 .pin b{background:var(--neon);color:var(--navy)}
 .t-label{width:min(260px,62%);margin:22px 0 10px}
-.t-chong{width:min(380px,90%);margin-left:-8px}
+.t-chong{width:min(400px,92%);margin:4px 0 0 -4px}
 .t-1987{width:min(300px,72%);margin-top:8px}
 .u1-intro{margin:22px 0 0;font-size:16px;color:#d9d6e4;max-width:30em}
 .press{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font-size:20px;color:var(--white);text-decoration:none;padding:6px 2px}
@@ -263,7 +263,10 @@ h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
 @media (max-width:760px){ .steps{grid-template-columns:1fr;gap:30px} }
 
 footer{background:var(--ink);color:#d8d2c4;padding:40px 20px 50px;text-align:center;font-size:14px}
-footer .org{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;font-size:15px;color:#fff;margin-bottom:10px}
+footer .logos{display:flex;gap:26px 52px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px auto 26px;max-width:1100px}
+footer .logos img{height:40px;width:auto}
+footer .logos img.tjf{height:50px}
+@media (max-width:560px){footer .logos{flex-direction:column;gap:22px} footer .logos img{height:auto;width:min(330px,86vw)} footer .logos img:nth-child(2){width:min(180px,48vw)} footer .logos img.tjf{width:min(170px,46vw)}}
 footer small{color:#9d978a}
 
 @media (prefers-reduced-motion:reduce){
@@ -327,7 +330,7 @@ footer small{color:#9d978a}
         <span class="pin rv"><b>01</b>第一檔</span>
         <h2 id="u1h" class="sr">重返1987 解嚴檔案行動展</h2>
         <img class="t-label rv" style="--d:.1s" src="assets/t_label.webp" alt="解嚴檔案行動展">
-        <img class="t-chong rv" style="--d:.2s" src="assets/t_chong.webp" alt="重返">
+        <img class="t-chong rv" style="--d:.2s" src="assets/t_chong_v2.webp" alt="重返">
         <img class="t-1987 rv" style="--d:.3s" src="assets/t_1987.webp" alt="1987">
         <p class="u1-intro rv" style="--d:.4s"><span class="ph">1987 年 7 月 15 日，</span><span class="ph">臺灣解除了長達 38 年的戒嚴。</span><span class="ph">從國家檔案裡，</span><span class="ph">看見解嚴前後人們怎麼發聲、</span><span class="ph">怎麼推動改變。</span></p>
         <a class="press pix rv" style="--d:.5s" href="1987/"><span>PRESS START</span><small>線上學習單</small></a>
@@ -414,7 +417,11 @@ footer small{color:#9d978a}
 </section>
 
 <footer>
-  <div class="org"><span>國家發展委員會檔案管理局</span><span>國家檔案館</span></div>
+  <div class="logos">
+    <img src="assets/logo_nara.webp" alt="國家發展委員會檔案管理局" width="470" height="40">
+    <img src="assets/logo_na.webp" alt="國家檔案館" width="247" height="40">
+    <img class="tjf" src="assets/logo_tjf.webp" alt="促進轉型正義基金" width="230" height="50">
+  </div>
   <small>國家檔案行動展・線上學習單</small>
 </footer>
 
