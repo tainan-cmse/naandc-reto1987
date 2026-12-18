@@ -37,88 +37,77 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar .ttl{font-family:var(--f-serif);font-size:16px;letter-spacing:.08em;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .trial{font-size:12px;border:1.5px solid var(--red);color:var(--red);padding:0 6px;border-radius:3px;white-space:nowrap}
 
-/* ---------- opening ---------- */
-#opening{background:#10262a;color:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0 24px;overflow:hidden}
-.stage{position:relative;width:min(100vw,calc(74vh*0.75),620px);aspect-ratio:3/4}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.year{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:var(--f-serif);font-size:clamp(34px,9vw,58px);letter-spacing:.12em;color:var(--card);
-  text-shadow:0 2px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .35s;font-variant-numeric:tabular-nums;pointer-events:none}
-.year.on{opacity:1}
-.cap{min-height:4.4em;max-width:560px;padding:14px 22px 0;text-align:center;font-family:var(--f-serif);font-size:clamp(18px,4.6vw,22px);line-height:1.6;letter-spacing:.05em;
-  opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
-.cap.on{opacity:1;transform:none}
-.skip{position:absolute;top:12px;right:12px;z-index:5;background:rgba(251,244,230,.12);border:1.5px solid rgba(251,244,230,.5);color:var(--card);
-  border-radius:999px;padding:4px 14px;font-size:14px}
-.titlecard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:radial-gradient(ellipse at 50% 45%,rgba(16,38,42,.55),rgba(16,38,42,.9) 72%);opacity:0;pointer-events:none;transition:opacity 1s}
-.titlecard.on{opacity:1;pointer-events:auto}
-.titlecard img{width:72%;max-width:420px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
-.titlecard p{margin:0 24px;text-align:center;font-family:var(--f-serif);font-size:clamp(16px,4.2vw,19px);line-height:1.7;color:var(--card)}
-.big-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
-  font-family:var(--f-serif);font-size:19px;letter-spacing:.12em;padding:10px 26px 10px 30px;border-radius:4px}
-.big-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-
-/* scene animation */
-#scene .teacher,#scene .chalkline tspan,#scene .chalk,#scene .leaf,#scene .men,#scene .mshadow,#scene .stu,#scene .env,#scene .book,#scene .beam,#scene .bell{transition:all .9s ease}
-#scene .bell{opacity:0}
-#scene.s-in .bell{opacity:1;transition-delay:.3s}
-#scene.s-write .bell{opacity:0}
-#scene .chalkline tspan{opacity:0}
-#scene.s-write .chalkline tspan{opacity:1}
-#scene .leaf{transform-box:fill-box;transform-origin:100% 50%}
-#scene.s-door .leaf{transform:scaleX(.14)}
-#scene .men{opacity:0;transform:translateY(8px)}
-#scene.s-door .men{opacity:1;transform:none;transition-delay:.5s}
-#scene .mshadow{opacity:0}
-#scene.s-door .mshadow{opacity:.5;transition-delay:.8s}
-#scene .chalk{transform-box:fill-box;transform-origin:50% 50%}
-#scene.s-taken .chalk{transform:translate(-14px,250px) rotate(260deg);transition:transform .8s cubic-bezier(.55,0,.9,.45)}
-#scene.s-taken .teacher{opacity:0;transition:opacity 1.4s ease .7s}
-#scene.s-taken .chalkline tspan{opacity:.35}
-#scene.s-years .men,#scene.s-years .mshadow{opacity:0;transition-delay:0s}
-#scene.s-years .leaf{transform:none}
-#scene.s-years .stu{opacity:0;transition:opacity 1s ease var(--d,0s)}
-#scene .env{opacity:0;transform:translateY(-40px)}
-#scene.s-now .env{opacity:1;transform:none;transition:all .7s cubic-bezier(.3,1.4,.6,1) var(--d,0s)}
-#scene .book{opacity:0}
-#scene.s-now .book{opacity:1;transition-delay:1.8s}
-#scene .beam{opacity:.16}
-#scene.s-now .beam{opacity:.34;transition-duration:2s}
-#scene .glow{opacity:0}
-#scene.s-now .glow{animation:glow 1.8s ease-in-out 2.4s infinite}
-@keyframes glow{0%,100%{opacity:0}50%{opacity:.85}}
-
-/* ---------- roll book ---------- */
-.wrap{max-width:720px;margin:0 auto;padding:22px 16px 60px}
-.rollhead{display:flex;gap:14px;align-items:flex-end;margin:6px 0 16px}
-.rollhead h1{font-size:clamp(28px,7vw,40px);letter-spacing:.2em;line-height:1.2}
-.rollhead .bird{width:64px;margin-left:auto;transform:scaleX(-1)}
-.intro{font-family:var(--f-serif);font-size:17px;line-height:1.85;background:var(--card);border:2px solid var(--ink);padding:14px 18px;box-shadow:4px 4px 0 var(--ink);margin-bottom:22px}
-.intro small{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.role{background:var(--card);border:2px solid var(--ink);padding:12px 14px;text-align:left;border-radius:4px;position:relative}
-.role b{display:block;font-family:var(--f-serif);font-weight:500;font-size:21px;letter-spacing:.14em}
-.role span{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:2px}
-.role[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:4px 4px 0 var(--red)}
-.role[aria-pressed="true"] span{color:#d8cdb9}
-.book-tbl{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.book-tbl .th{display:grid;grid-template-columns:62px 1fr 58px;font-family:var(--f-serif);font-size:13px;letter-spacing:.2em;background:var(--paper-2);border-bottom:2px solid var(--ink)}
-.book-tbl .th span{padding:6px 10px}
-.row{display:grid;grid-template-columns:62px 1fr 58px;align-items:stretch;border-bottom:1.5px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;padding:0;text-align:left}
-.row:last-child{border-bottom:0}
-.row .yr{font-family:var(--f-serif);font-size:16px;display:grid;place-items:center;border-right:1.5px solid var(--line);background:linear-gradient(90deg,var(--z) 0 6px,transparent 6px)}
-.row .bd{padding:10px 12px}
-.row .bd small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
-.row .bd b{display:block;font-family:var(--f-serif);font-weight:500;font-size:18px;line-height:1.45}
-.row .st{display:grid;place-items:center;border-left:1.5px solid var(--line)}
-.row .seal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-serif);font-size:19px;border:2px dashed var(--line);color:var(--muted)}
-.row.done .seal{border:2.5px solid var(--red);color:var(--red);transform:rotate(-12deg)}
-.row.go .seal{border:2px solid var(--ink);color:var(--card);background:var(--red);font-size:15px;letter-spacing:.06em}
-.row.soon{opacity:.55;cursor:default}
-.row.soon .seal{font-size:12px;border-style:dotted}
-.row.go:hover .bd b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.note{font-size:13.5px;color:var(--muted);margin:14px 2px 0;line-height:1.7}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* ---------- roll call ---------- */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#10262a;transition:height .9s cubic-bezier(.6,0,.2,1)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:object-position .9s cubic-bezier(.6,0,.2,1),filter 1.2s}
+.hero::before{content:"";position:absolute;inset:-60px;background:url(img/kv.jpg) 50% 40%/cover;filter:blur(28px) brightness(.75)}
+@media (min-aspect-ratio:4/5){ body:not(.started) .hero>img{object-fit:contain;object-position:50% 0} }
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,42,0) 45%,rgba(16,38,42,.55) 100%);pointer-events:none}
+.hero .cta{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,440px);background:var(--card);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);padding:16px 18px 18px;text-align:center;transition:opacity .4s,transform .5s}
+.hero .cta p{margin:0 0 12px;font-family:var(--f-serif);font-size:clamp(17px,4.6vw,20px);line-height:1.7}
+.hero .cta small{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.bellbtn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:999px;
+  font-family:var(--f-serif);font-size:20px;letter-spacing:.12em;padding:10px 26px 10px 22px;animation:ring 2.2s ease-in-out infinite}
+.bellbtn .b{display:inline-block;transform-origin:50% 10%;animation:swing 2.2s ease-in-out infinite}
+@keyframes ring{0%,70%,100%{transform:none}75%{transform:scale(1.05)}80%{transform:scale(.98)}}
+@keyframes swing{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(18deg)}72%{transform:rotate(-16deg)}78%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}}
+.bellbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.mute{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(251,244,230,.9);border:2px solid var(--ink);font-size:17px;display:grid;place-items:center}
+.started .hero{height:34vh;height:34svh}
+.started .hero>img{object-position:50% 66%}
+.started .hero .cta{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+.hero .ring{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--f-serif);font-size:clamp(26px,7vw,40px);letter-spacing:.3em;color:var(--card);
+  text-shadow:0 2px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none}
+.hero .ring.on{animation:ringtxt 4.6s ease-out both}
+@keyframes ringtxt{0%{opacity:0;transform:translateY(8px)}10%,70%{opacity:1;transform:none}100%{opacity:0}}
+body.dim .hero>img{filter:brightness(.7) saturate(.85)}
+body.dim2 .hero>img{filter:brightness(.5) saturate(.7)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.bookhead{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.bookhead h1{font-size:clamp(26px,7vw,36px);letter-spacing:.24em;line-height:1.2}
+.bookhead .tally{margin-left:auto;font-family:var(--f-serif);font-size:15px;white-space:nowrap}
+.bookhead .tally b{font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.bookhead .tally .r{color:var(--red)}
+.say{font-family:var(--f-serif);font-size:16.5px;line-height:1.8;margin:0 0 12px;min-height:1.8em}
+.ledger{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.ledger .th{display:grid;grid-template-columns:46px 1fr 66px;font-family:var(--f-serif);font-size:13px;letter-spacing:.2em;background:var(--paper-2);border-bottom:2px solid var(--ink)}
+.ledger .th span{padding:6px 8px}
+.ledger .th span:last-child{text-align:center;letter-spacing:.1em}
+.ledger .th span:first-child{text-align:center;letter-spacing:0;padding:6px 0}
+.rc{border-bottom:1.5px solid var(--line)}
+.rc:last-child{border-bottom:0}
+.rc .top{display:grid;grid-template-columns:46px 1fr 66px;align-items:stretch;width:100%;background:none;border:0;padding:0;text-align:left;min-height:62px}
+.rc .no{display:grid;place-items:center;font-family:var(--f-serif);font-size:15px;color:var(--muted);border-right:1.5px solid rgba(200,41,29,.35)}
+.rc .nm{padding:8px 10px;display:flex;flex-direction:column;justify-content:center}
+.rc .nm b{font-family:var(--f-serif);font-weight:500;font-size:20px;letter-spacing:.14em;line-height:1.3}
+.rc .nm small{font-size:13px;color:var(--muted);line-height:1.4}
+.rc .ans{display:grid;place-items:center;border-left:1.5px solid var(--line);position:relative}
+.rc .ans .call{font-size:12.5px;color:var(--muted);border:1.5px dashed var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.rc.next .ans .call{border:2px solid var(--ink);color:var(--ink);background:var(--yellow);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:scale(1.08)}}
+.rc .ans .dots{display:flex;gap:4px}
+.rc .ans .dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.rc .ans .dots i:nth-child(2){animation-delay:.15s}.rc .ans .dots i:nth-child(3){animation-delay:.3s}
+.rc .ans .here{font-family:var(--f-serif);font-size:20px;color:var(--teal-d);animation:pop .3s ease-out both}
+.rc .ans .seal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-serif);font-size:22px;border:3px solid var(--red);color:var(--red);
+  transform:rotate(-12deg);animation:stamp .3s ease-out both;background:rgba(251,244,230,.7)}
+.rc .ans .seal.fixed{background:var(--red);color:var(--card)}
+.rc .callout{position:absolute;right:58px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--f-serif);font-size:15px;background:var(--ink);color:var(--card);
+  padding:3px 10px;border-radius:12px 12px 2px 12px;animation:pop .25s ease-out both;pointer-events:none;z-index:2}
+.rc .more{padding:0 12px 14px 56px;animation:pop .35s ease-out both}
+.rc .more .tz{font-family:var(--f-serif);font-size:16.5px;line-height:1.75;margin:0 0 8px}
+.rc .more .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rc .more .rolec{font-size:13.5px;color:var(--muted);width:100%}
+.rc .more .rolec b{font-weight:500;color:var(--ink);background:var(--yellow);padding:0 5px}
+.tagsoon{font-size:13px;border:1.5px dotted var(--muted);color:var(--muted);border-radius:4px;padding:1px 8px}
+.lnk2{font-size:14px;color:var(--ink)}
+.rc.fic .nm b{letter-spacing:.14em}
+.rc.absent{background:rgba(200,41,29,.04)}
+.endcard{margin-top:18px;background:var(--teal-d);color:var(--card);padding:16px 18px;font-family:var(--f-serif);font-size:17.5px;line-height:1.8;animation:pop .4s ease-out both}
+.endcard small{display:block;font-family:var(--f-body);font-size:12.5px;color:#cfe0db;margin-top:8px;line-height:1.6}
+.note{font-size:13px;color:var(--muted);margin:14px 2px 0;line-height:1.7}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .ghost{background:var(--card);border:2px solid var(--ink);padding:7px 16px;border-radius:4px;font-size:15px;text-decoration:none;color:var(--ink)}
 .replay{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:14px;padding:0}
 
@@ -243,151 +232,31 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:16px;line-height:1.6;
 </head>
 <body>
 
-<!-- ============ OPENING ============ -->
-<section id="opening" class="screen" aria-label="開場動畫">
-  <button class="skip" id="skip">跳過動畫 ▸</button>
-  <div class="stage">
-    <svg id="scene" viewBox="0 0 720 960" role="img" aria-label="一間教室：老師在黑板寫字，門口出現兩個人，後來座位一個個空了，桌上留下檔案袋">
-      <defs>
-        <filter id="grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 -2.2 1.25"/>
-        </filter>
-        <filter id="grain2" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="n"/>
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .08  0 0 0 0 .07  0 0 0 0 .06  0 0 0 -2.6 1.3"/>
-        </filter>
-        <clipPath id="doorclip"><rect x="604" y="334" width="82" height="286"/></clipPath>
-      </defs>
-      <!-- wall + floor -->
-      <rect width="720" height="620" fill="#0f7688"/>
-      <polygon points="0,620 720,620 720,960 0,960" fill="#c8291d"/>
-      <polygon points="0,700 300,620 420,620 0,860" fill="#b0241a" opacity=".55"/>
-      <rect y="612" width="720" height="10" fill="#171615"/>
-      <!-- flag + portrait -->
-      <g>
-        <rect x="314" y="34" width="92" height="60" fill="#c8291d" stroke="#171615" stroke-width="3"/>
-        <rect x="315.5" y="35.5" width="44" height="29" fill="#24407a"/>
-        <circle cx="337.5" cy="50" r="8" fill="#fbf4e6"/>
-        <rect x="334" y="102" width="52" height="64" fill="#efe2c6" stroke="#171615" stroke-width="5"/>
-        <path d="M343 160 Q344 140 360 137 Q376 140 377 160 Z" fill="#3a3a36"/>
-        <circle cx="360" cy="126" r="10" fill="#3a3a36"/>
-      </g>
-      <!-- blackboard -->
-      <rect x="140" y="182" width="440" height="200" fill="#1f2d28" stroke="#171615" stroke-width="10"/>
-      <rect x="134" y="386" width="452" height="9" fill="#171615"/>
-      <rect x="470" y="380" width="22" height="6" fill="#efe8d8"/>
-      <text class="chalkline" x="306" y="300" fill="#efe8d8" font-family="Noto Serif TC, serif" font-size="40" letter-spacing="10">
-        <tspan style="transition-delay:.2s">第</tspan><tspan style="transition-delay:.7s">三</tspan><tspan style="transition-delay:1.2s">課</tspan>
-      </text>
-      <text class="bell" x="560" y="160" fill="#fbf4e6" font-family="Noto Serif TC, serif" font-size="30" letter-spacing="4">噹——</text>
-      <!-- lockers left -->
-      <g>
-        <rect x="0" y="300" width="70" height="312" fill="#f2af22" stroke="#171615" stroke-width="6"/>
-        <line x1="0" y1="404" x2="70" y2="404" stroke="#171615" stroke-width="6"/>
-        <line x1="0" y1="508" x2="70" y2="508" stroke="#171615" stroke-width="6"/>
-        <rect x="52" y="340" width="6" height="22" fill="#171615"/><rect x="52" y="444" width="6" height="22" fill="#171615"/><rect x="52" y="548" width="6" height="22" fill="#171615"/>
-      </g>
-      <!-- door -->
-      <rect x="598" y="328" width="94" height="292" fill="#171615"/>
-      <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset="1" stop-color="#e2cfa6"/></linearGradient>
-      <rect x="604" y="334" width="82" height="286" fill="url(#hall)"/>
-      <g clip-path="url(#doorclip)">
-        
-        <g class="men" fill="#121212">
-          <path d="M640 620 L641 488 Q642 462 658 458 L668 458 Q682 462 682 488 L682 620 Z" opacity=".82"/>
-          <circle cx="663" cy="440" r="13" opacity=".82"/>
-          <path d="M645 434 L681 434 L676 422 Q663 416 650 422 Z" opacity=".82"/>
-          <path d="M606 620 L607 472 Q608 444 626 440 L640 440 Q656 444 656 472 L656 620 Z"/>
-          <circle cx="632" cy="420" r="15"/>
-          <path d="M612 412 L652 412 L647 400 Q632 394 618 400 Z"/>
-        </g>
-      </g>
-      <g class="leaf">
-        <rect x="604" y="334" width="82" height="286" fill="#f2af22" stroke="#171615" stroke-width="5"/>
-        <rect x="618" y="352" width="54" height="70" fill="#e7f0ea" stroke="#171615" stroke-width="5"/>
-        <rect x="614" y="470" width="7" height="26" fill="#171615"/>
-      </g>
-      <g class="mshadow"><polygon points="606,620 690,620 520,960 330,960" fill="#000"/></g>
-      <!-- window light -->
-      <polygon class="beam" points="40,0 210,0 560,960 290,960" fill="#f4e2c4"/>
-      <!-- teacher's desk + roll book -->
-      <g>
-        <polygon points="78,520 198,520 206,540 70,540" fill="#f2af22" stroke="#171615" stroke-width="4"/>
-        <rect x="74" y="540" width="128" height="72" fill="#171615"/>
-        <g class="book">
-          <rect class="glow" x="96" y="496" width="70" height="38" rx="6" fill="#fbf4e6" filter="blur(6px)"/>
-          <polygon points="104,512 156,510 162,526 100,528" fill="#fbf4e6" stroke="#171615" stroke-width="3"/>
-          <rect x="102" y="511" width="8" height="16" fill="#c8291d"/>
-        </g>
-      </g>
-      <!-- teacher (back view) -->
-      <g class="teacher" fill="#171615">
-        <circle cx="250" cy="388" r="21"/>
-        <path d="M228 404 Q250 396 272 404 L282 520 L276 600 L256 600 L251 528 L246 600 L226 600 L220 520 Z"/>
-        <path d="M268 410 L300 318 L311 322 L282 418 Z"/>
-        <path d="M232 410 L214 500 L224 502 L242 420 Z"/>
-      </g>
-      <rect class="chalk" x="299" y="306" width="13" height="5" rx="2" fill="#efe8d8"/>
-      <!-- front row (smaller) -->
-      <g id="row1">
-        <g transform="translate(232,0)"><polygon points="-56,640 56,640 62,658 -62,658" fill="#f2af22" stroke="#171615" stroke-width="3"/><rect x="-60" y="658" width="120" height="30" fill="#171615"/><rect x="-56" y="688" width="6" height="40" fill="#171615"/><rect x="50" y="688" width="6" height="40" fill="#171615"/>
-          <g class="env" style="--d:.2s"><rect x="-22" y="626" width="44" height="26" fill="#c99a5b" stroke="#171615" stroke-width="2.5"/><polygon points="-22,626 22,626 0,640" fill="#a77b3f" stroke="#171615" stroke-width="2"/><circle cx="0" cy="640" r="3" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:.0s" fill="#20201d"><circle cx="0" cy="652" r="17"/><path d="M-38 724 Q-36 680 -14 672 L14 672 Q36 680 38 724 Z"/><rect x="-32" y="704" width="64" height="30" fill="none" stroke="#171615" stroke-width="5"/></g></g>
-        <g transform="translate(362,0)"><polygon points="-56,640 56,640 62,658 -62,658" fill="#f2af22" stroke="#171615" stroke-width="3"/><rect x="-60" y="658" width="120" height="30" fill="#171615"/><rect x="-56" y="688" width="6" height="40" fill="#171615"/><rect x="50" y="688" width="6" height="40" fill="#171615"/>
-          <g class="env" style="--d:.9s"><rect x="-22" y="626" width="44" height="26" fill="#c99a5b" stroke="#171615" stroke-width="2.5"/><polygon points="-22,626 22,626 0,640" fill="#a77b3f" stroke="#171615" stroke-width="2"/><circle cx="0" cy="640" r="3" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:1.6s" fill="#20201d"><circle cx="0" cy="650" r="16"/><path d="M-36 724 Q-34 680 -13 671 L13 671 Q34 680 36 724 Z"/><rect x="-32" y="704" width="64" height="30" fill="none" stroke="#171615" stroke-width="5"/></g></g>
-        <g transform="translate(492,0)"><polygon points="-56,640 56,640 62,658 -62,658" fill="#f2af22" stroke="#171615" stroke-width="3"/><rect x="-60" y="658" width="120" height="30" fill="#171615"/><rect x="-56" y="688" width="6" height="40" fill="#171615"/><rect x="50" y="688" width="6" height="40" fill="#171615"/>
-          <g class="env" style="--d:.5s"><rect x="-22" y="626" width="44" height="26" fill="#c99a5b" stroke="#171615" stroke-width="2.5"/><polygon points="-22,626 22,626 0,640" fill="#a77b3f" stroke="#171615" stroke-width="2"/><circle cx="0" cy="640" r="3" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:.8s" fill="#20201d"><circle cx="0" cy="653" r="17"/><path d="M-38 724 Q-36 681 -14 673 L14 673 Q36 681 38 724 Z"/><rect x="-32" y="704" width="64" height="30" fill="none" stroke="#171615" stroke-width="5"/></g></g>
-      </g>
-      <!-- back row (bigger) -->
-      <g id="row2">
-        <g transform="translate(168,0)"><polygon points="-80,768 80,768 88,792 -88,792" fill="#f2af22" stroke="#171615" stroke-width="4"/><rect x="-86" y="792" width="172" height="44" fill="#171615"/><rect x="-80" y="836" width="8" height="60" fill="#171615"/><rect x="72" y="836" width="8" height="60" fill="#171615"/>
-          <g class="env" style="--d:1.2s"><rect x="-32" y="748" width="64" height="38" fill="#c99a5b" stroke="#171615" stroke-width="3"/><polygon points="-32,748 32,748 0,768" fill="#a77b3f" stroke="#171615" stroke-width="2.5"/><circle cx="0" cy="768" r="4" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:2.4s" fill="#1a1a18"><circle cx="0" cy="790" r="24"/><path d="M-54 900 Q-52 832 -20 822 L20 822 Q52 832 54 900 Z"/><rect x="-46" y="868" width="92" height="44" fill="none" stroke="#171615" stroke-width="7"/></g></g>
-        <g transform="translate(360,0)"><polygon points="-80,768 80,768 88,792 -88,792" fill="#f2af22" stroke="#171615" stroke-width="4"/><rect x="-86" y="792" width="172" height="44" fill="#171615"/><rect x="-80" y="836" width="8" height="60" fill="#171615"/><rect x="72" y="836" width="8" height="60" fill="#171615"/>
-          <g class="env" style="--d:.0s"><rect x="-32" y="748" width="64" height="38" fill="#c99a5b" stroke="#171615" stroke-width="3"/><polygon points="-32,748 32,748 0,768" fill="#a77b3f" stroke="#171615" stroke-width="2.5"/><circle cx="0" cy="768" r="4" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:3.2s" fill="#1a1a18"><circle cx="0" cy="788" r="25"/><path d="M-56 900 Q-54 832 -21 820 L21 820 Q54 832 56 900 Z"/><rect x="-46" y="868" width="92" height="44" fill="none" stroke="#171615" stroke-width="7"/></g></g>
-        <g transform="translate(552,0)"><polygon points="-80,768 80,768 88,792 -88,792" fill="#f2af22" stroke="#171615" stroke-width="4"/><rect x="-86" y="792" width="172" height="44" fill="#171615"/><rect x="-80" y="836" width="8" height="60" fill="#171615"/><rect x="72" y="836" width="8" height="60" fill="#171615"/>
-          <g class="env" style="--d:.7s"><rect x="-32" y="748" width="64" height="38" fill="#c99a5b" stroke="#171615" stroke-width="3"/><polygon points="-32,748 32,748 0,768" fill="#a77b3f" stroke="#171615" stroke-width="2.5"/><circle cx="0" cy="768" r="4" fill="#fbf4e6"/></g>
-          <g class="stu" style="--d:4s" fill="#1a1a18"><circle cx="0" cy="791" r="24"/><path d="M-54 900 Q-52 833 -20 823 L20 823 Q52 833 54 900 Z"/><rect x="-46" y="868" width="92" height="44" fill="none" stroke="#171615" stroke-width="7"/></g></g>
-      </g>
-      <rect width="720" height="960" filter="url(#grain)" opacity=".16" pointer-events="none"/>
-      <rect width="720" height="960" filter="url(#grain2)" opacity=".22" pointer-events="none"/>
-    </svg>
-    <div class="year" id="year" aria-hidden="true"></div>
-    <div class="titlecard" id="titlecard">
-      <img src="img/title.webp" alt="缺席的那堂課－國家檔案裡的校園身影">
-      <p>你是今天的值日生。<br>翻開點名簿，替缺席的人補上點名。</p>
-      <button class="big-btn" id="toRoll">翻開點名簿 ▸</button>
+<!-- ============ ROLL CALL ============ -->
+<section id="roll" class="screen">
+  <div class="hero" id="hero">
+    <img src="img/kv.jpg" alt="缺席的那堂課－國家檔案裡的校園身影：一張空著的課桌椅">
+    <div class="shade"></div>
+    <div class="ring" id="ringtxt" aria-hidden="true">噹　噹　噹　噹</div>
+    <button class="mute" id="mute" aria-label="關閉聲音">🔈</button>
+    <div class="cta" id="cta">
+      <p>你是今天的值日生，<br>上課前要幫老師點名。</p>
+      <button class="bellbtn" id="bell"><span class="b">🔔</span>打鐘，開始點名</button>
+      <small>會有鐘聲，可以按右上角關掉</small>
     </div>
   </div>
-  <p class="cap" id="cap" aria-live="polite"></p>
-</section>
-
-<!-- ============ ROLL BOOK ============ -->
-<section id="roll" class="screen" hidden>
-  <div class="bar"><a href="../">← 學習單</a><span class="ttl">缺席的那堂課｜補點名</span><span class="trial">試玩版</span></div>
-  <div class="wrap">
-    <div class="rollhead"><h1>點名簿</h1><img class="bird" src="img/bird.webp" alt=""></div>
-    <div class="intro">
-      點名簿上有幾個空格，沒有人答「到」。<br>
-      選一個身分，打開桌上的檔案袋，回到那一年的教室。讀懂檔案以後，替他們補上點名。
-      <small>每一章約 3 分鐘。故事裡的「你」和同學、職員是虛構角色；公文、人名、日期都來自國家檔案。</small>
+  <div class="wrap" id="bookwrap" hidden>
+    <div class="bookhead"><h1>點名簿</h1><div class="tally" id="tally"></div></div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="ledger" role="list">
+      <div class="th"><span>座號</span><span>姓名</span><span>點名</span></div>
+      <div id="rcs"></div>
     </div>
-    <div class="roles" role="group" aria-label="選擇身分">
-      <button class="role" data-role="stu" aria-pressed="true"><b>學生</b><span>你是他們的同學，坐在同一間教室</span></button>
-      <button class="role" data-role="tea" aria-pressed="false"><b>老師</b><span>你是他們的同事，站在同一個講臺</span></button>
-    </div>
-    <div class="book-tbl">
-      <div class="th"><span>年份</span><span>座位</span><span>點名</span></div>
-      <div id="rows"></div>
-    </div>
-    <p class="note" id="rollnote"></p>
+    <div id="endwrap"></div>
+    <p class="note">王小明、李小華是虛構的同學；其他名字和事情都來自國家檔案與展覽《缺席的那堂課》。</p>
     <div class="links">
       <a class="ghost" href="../">做線上學習單</a>
-      <button class="replay" id="replay">重看開場動畫</button>
+      <button class="replay" id="restart">重新點名</button>
     </div>
   </div>
 </section>
@@ -420,72 +289,126 @@ let ST = (()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function show(id){ ['opening','roll','chapter'].forEach(x=>$('#'+x).hidden = x!==id); window.scrollTo(0,0); }
+function show(id){ ['roll','chapter'].forEach(x=>$('#'+x).hidden = x!==id); }
 
-/* ================= OPENING ================= */
-const OPEN = [
-  {at:0,    cls:'s-in',    cap:'1950 年代，臺灣的一間教室。'},
-  {at:2200, cls:'s-write', cap:'上課鐘響，老師在黑板寫下今天的課。'},
-  {at:5200, cls:'s-door',  cap:'門口，站著兩個人。'},
-  {at:8000, cls:'s-taken', cap:'有些人被帶走以後，再也沒有回到講臺或座位上。'},
-  {at:11600,cls:'s-years', cap:'一年又一年，教室裡的空位越來越多。', years:['1947','1950','1951','1954','1964','1971','1981','1991']},
-  {at:16200,cls:'s-now',   cap:'今天，他們的名字和遭遇，留在國家檔案裡。'},
-  {at:20200,title:true}
+/* ================= ROLL CALL ================= */
+const PEOPLE = [
+  {no:'01', name:'王小明', sub:'同班同學', fic:true},
+  {no:'02', name:'李小華', sub:'同班同學', fic:true},
+  {no:'03', name:'陳良謀', sub:'臺灣大學歷史系・1952 年畢業', panel:'04', ch:'c1', role:'歷史系的學弟妹',
+   tz:'1954 年，保安司令部寫信到學校，查他有沒有替歷史學會的壁報寫稿。'},
+  {no:'04', name:'張金杏', sub:'大肚國民學校・老師', panel:'06', ch:'t1', role:'學校裡的同事',
+   tz:'1950 年，她正在上課的時候被逮捕，判刑 12 年。'},
+  {no:'05', name:'周賢農', sub:'新竹中學・二年級', panel:'07', ch:'c2', role:'他的同班同學',
+   tz:'被捕後判刑 7 年。爸爸寫了一封信給政府，想讓兒子回家。'},
+  {no:'06', name:'楊國宇', sub:'成功中學・高三', panel:'08', ch:'c4', role:'他的同班同學',
+   tz:'高三那年在家中被逮捕，判刑 10 年。出獄時，畢業典禮早已結束。'},
+  {no:'07', name:'陳欽生', sub:'成功大學化工系・大三', panel:'10', ch:'c3', role:'他的室友',
+   tz:'1971 年，下課後被帶走。他在陳情書寫下：「回去繼續我的學業」。'},
+  {no:'08', name:'陳勤', sub:'福星國民學校・老師', panel:'15', ch:'t2', role:'學校裡的同事',
+   tz:'1950 年被捕，判決書記下了五年刑期，卻寫不完她往後的人生。'},
+  {no:'09', name:'簡中生', sub:'高雄水產職業學校・三年級', panel:'16', ch:'c9', role:'他的同學',
+   tz:'被控受同學影響閱讀課外書籍，1974 年才出獄。多年後，有罪判決才被撤銷。'}
 ];
-let timers = [];
-function clearT(){ timers.forEach(clearTimeout); timers=[]; }
-function playOpening(){
-  show('opening'); clearT();
-  const sc = $('#scene'); sc.setAttribute('class',''); $('#titlecard').classList.remove('on'); $('#cap').classList.remove('on'); $('#year').classList.remove('on');
-  if(RM){ finishOpening(); return; }
-  const have = [];
-  OPEN.forEach(s=>timers.push(setTimeout(()=>{
-    if(s.title){ finishOpening(); return; }
-    have.push(s.cls); sc.setAttribute('class', have.join(' '));
-    setCap(s.cap);
-    if(s.years){ const y=$('#year'); s.years.forEach((v,i)=>timers.push(setTimeout(()=>{ y.textContent=v; y.classList.add('on'); }, i*520))); timers.push(setTimeout(()=>y.classList.remove('on'), s.years.length*520+400)); }
-  }, s.at)));
-}
-function setCap(t){ const c=$('#cap'); c.classList.remove('on'); setTimeout(()=>{ c.textContent=t; c.classList.add('on'); }, 220); }
-function finishOpening(){
-  clearT(); $('#scene').setAttribute('class','s-in s-write s-door s-taken s-years s-now');
-  $('#year').classList.remove('on'); $('#cap').classList.remove('on');
-  $('#titlecard').classList.add('on'); ST.seen=1; save();
-}
-$('#skip').onclick = finishOpening;
-$('#toRoll').onclick = ()=>openRoll();
-$('#replay').onclick = playOpening;
-
-/* ================= ROLL BOOK ================= */
-const ZC = {1:'#0f7688', 2:'#c8291d', 3:'#f2af22'};
-const CHAPTERS = {
-  stu:[
-    {id:'c1', yr:'1954', place:'臺灣大學歷史系', title:'《星雲》壁報的底稿', panel:'04', zone:1, ready:true},
-    {id:'c2', yr:'1951', place:'新竹中學二年級', title:'爸爸寫的那封信', panel:'07', zone:2},
-    {id:'c3', yr:'1971', place:'成功大學化工系', title:'「回去繼續我的學業」', panel:'10', zone:2},
-  ],
-  tea:[
-    {id:'t1', yr:'1950', place:'大肚國民學校', title:'正在上課的老師', panel:'06', zone:2},
-    {id:'t2', yr:'1950', place:'福星國民學校', title:'一份判決書的四個部分', panel:'15', zone:3},
-    {id:'t3', yr:'1949', place:'六份國家檔案', title:'從檢舉到監控', panel:'13–14', zone:3},
-  ]
+const READY = {c1:true};
+const LINES = {
+  start:'上課鐘響了。點一下名字，叫他（她）一聲。',
+  here:'有人答「到」。繼續點下一位。',
+  first:'沒有人回答。這個座位，空著。',
+  more:'又一個空位。',
+  done:'九個人裡，七個座位沒有人答「到」。他們的名字和遭遇，留在國家檔案裡。'
 };
-let role = 'stu';
-function openRoll(){
-  show('roll'); clearT();
-  document.querySelectorAll('.role').forEach(b=>b.setAttribute('aria-pressed', b.dataset.role===role));
-  const done = ST.done||{};
-  $('#rows').innerHTML = CHAPTERS[role].map(c=>{
-    const st = done[c.id] ? 'done' : c.ready ? 'go' : 'soon';
-    const seal = st==='done' ? '到' : st==='go' ? '開始' : '製作中';
-    return `<button class="row ${st}" data-ch="${c.id}" style="--z:${ZC[c.zone]}" ${st==='soon'?'aria-disabled="true"':''}>
-      <span class="yr">${c.yr}</span><span class="bd"><small>${esc(c.place)}・展板 ${c.panel}</small><b>${fmt(c.title)}</b></span><span class="st"><span class="seal">${seal}</span></span></button>`;
-  }).join('');
-  const n = Object.keys(done).length;
-  $('#rollnote').textContent = (n ? `已補點名 ${n} 個座位。` : '') + '試玩版先開放學生身分第一章，其他座位製作中。全部補完後，會打開最後一頁：從釋放名冊到撤銷有罪判決。';
-  document.querySelectorAll('.row.go,.row.done').forEach(b=>b.onclick=()=>startChapter(b.dataset.ch));
+ST.called = ST.called || {};
+let AC = null;
+function audio(){ if(ST.mute) return null; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }catch(e){ return null; } }
+function tone(f, t0, dur, gain, type){
+  const c = audio(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain(); o.type = type||'sine'; o.frequency.setValueAtTime(f, c.currentTime+t0);
+  g.gain.setValueAtTime(0.0001, c.currentTime+t0); g.gain.exponentialRampToValueAtTime(gain, c.currentTime+t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+t0+dur);
+  o.connect(g); g.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+dur+0.05);
 }
-document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{ role=b.dataset.role; openRoll(); });
+function chime(){ // 學校鐘聲（西敏寺鐘聲）
+  const N = {E5:659.25, C5:523.25, D5:587.33, G4:392.0};
+  ['E5','C5','D5','G4', 'G4','D5','E5','C5'].forEach((n,i)=>{ const f=N[n], t=i*0.56 + (i>=4?0.3:0);
+    tone(f,t,1.8,.16); tone(f*2.01,t,1.0,.05); tone(f*3.0,t,.6,.025); });
+}
+function popSnd(){ tone(880,0,.12,.08,'triangle'); tone(1320,.05,.12,.05,'triangle'); }
+function thud(){ const c=audio(); if(!c) return; const o=c.createOscillator(), g=c.createGain(); o.frequency.setValueAtTime(140,c.currentTime); o.frequency.exponentialRampToValueAtTime(48,c.currentTime+.3);
+  g.gain.setValueAtTime(.32,c.currentTime); g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.4); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+.45); }
+function setMute(){ $('#mute').textContent = ST.mute ? '🔇' : '🔈'; $('#mute').setAttribute('aria-label', ST.mute?'打開聲音':'關閉聲音'); }
+$('#mute').onclick = ()=>{ ST.mute = !ST.mute; save(); setMute(); if(ST.mute && AC) AC.suspend(); };
+setMute();
+
+function openRoll(scrollTop){
+  show('roll');
+  if(ST.started){ document.body.classList.add('started'); $('#bookwrap').hidden=false; }
+  renderBook(); if(scrollTop!==false) window.scrollTo(0,0);
+}
+$('#bell').onclick = ()=>{
+  chime(); ST.started = 1; save();
+  const r=$('#ringtxt'); r.classList.remove('on'); void r.offsetWidth; r.classList.add('on'); r.onanimationend = ()=>r.classList.remove('on');
+  setTimeout(()=>{ document.body.classList.add('started'); $('#bookwrap').hidden=false; renderBook(); $('#say').textContent = LINES.start; }, RM?0:900);
+};
+function absentCount(){ return PEOPLE.filter(p=>!p.fic && ST.called[p.no]).length; }
+function tally(){
+  const here = PEOPLE.filter(p=>p.fic && ST.called[p.no]).length, ab = absentCount(), fixed = Object.keys(ST.done||{}).length;
+  $('#tally').innerHTML = `到 <b>${here}</b>　<span class="r">缺 <b>${ab}</b></span>${fixed?`　補 <b>${fixed}</b>`:''}`;
+  document.body.classList.toggle('dim', ab>=2); document.body.classList.toggle('dim2', ab>=5);
+}
+function nextNo(){ const p = PEOPLE.find(p=>!ST.called[p.no]); return p ? p.no : null; }
+function moreHTML(p){
+  const done = (ST.done||{})[p.ch];
+  let acts = '';
+  if(READY[p.ch]) acts = `<span class="rolec">你將扮演：<b>${esc(p.role)}</b></span><button class="btn" data-go="${p.ch}">${done?'再玩一次':'打開檔案袋 ▸'}</button>`;
+  else acts = `<span class="tagsoon">檔案袋整理中</span><a class="lnk2" href="../img/p${p.panel}.jpg" target="_blank" rel="noopener">先看展板 ${p.panel} ↗</a>`;
+  return `<div class="more"><p class="tz">${fmt(p.tz)}</p><div class="acts">${acts}</div></div>`;
+}
+function renderBook(){
+  const nx = nextNo();
+  $('#rcs').innerHTML = PEOPLE.map(p=>{
+    const c = ST.called[p.no], done = !p.fic && (ST.done||{})[p.ch];
+    let ans = `<span class="call">點名</span>`;
+    if(c && p.fic) ans = `<span class="here">到</span>`;
+    if(c && !p.fic) ans = done ? `<span class="seal fixed" title="已補點名">到</span>` : `<span class="seal">缺</span>`;
+    return `<div class="rc${p.fic?' fic':''}${c&&!p.fic?' absent':''}${p.no===nx?' next':''}" role="listitem" data-no="${p.no}">
+      <button class="top" ${c?'aria-expanded="true"':''}><span class="no">${p.no}</span><span class="nm"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span><span class="ans">${ans}</span></button>
+      ${c && !p.fic ? moreHTML(p) : ''}</div>`;
+  }).join('');
+  $('#rcs').querySelectorAll('.rc').forEach(row=>{
+    row.querySelector('.top').onclick = ()=>callRow(row);
+    row.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>startChapter(b.dataset.go));
+  });
+  tally(); endCard();
+}
+let busy = false;
+function callRow(row){
+  const p = PEOPLE.find(x=>x.no===row.dataset.no);
+  if(ST.called[p.no] || busy) return;
+  busy = true;
+  const ans = row.querySelector('.ans');
+  const bub = document.createElement('span'); bub.className='callout'; bub.textContent = p.name+'？'; ans.appendChild(bub);
+  if(p.fic){
+    setTimeout(()=>{ bub.remove(); ans.innerHTML='<span class="here">到</span>'; popSnd(); ST.called[p.no]=1; save(); $('#say').textContent = LINES.here;
+      setTimeout(()=>{ busy=false; renderBook(); }, 350); }, RM?100:520);
+  } else {
+    ans.querySelector('.call') && (ans.querySelector('.call').outerHTML = '<span class="dots"><i></i><i></i><i></i></span>');
+    setTimeout(()=>{ bub.remove(); ans.innerHTML='<span class="seal">缺</span>'; thud();
+      const first = absentCount()===0; ST.called[p.no]=1; save();
+      $('#say').textContent = first ? LINES.first : LINES.more;
+      setTimeout(()=>{ busy=false; renderBook(); const r=$(`.rc[data-no="${p.no}"]`); r && r.scrollIntoView({behavior:RM?'auto':'smooth', block:'nearest'}); }, 450);
+    }, RM?150:1500);
+  }
+}
+function endCard(){
+  const allReal = PEOPLE.filter(p=>!p.fic).every(p=>ST.called[p.no]);
+  const w = $('#endwrap');
+  if(!allReal){ w.innerHTML=''; return; }
+  if(w.innerHTML) return;
+  $('#say').textContent = LINES.done;
+  w.innerHTML = `<div class="endcard">點名簿上的「缺」，要由你來補。<br>打開檔案袋，回到那一年，讀懂檔案以後替他們補上點名。<small>試玩版先開放 03 陳良謀（展板 04），其他檔案袋整理中。</small></div>`;
+}
+$('#restart').onclick = ()=>{ ST.called = {}; save(); $('#endwrap').innerHTML=''; $('#say').textContent = LINES.start; renderBook(); };
 
 /* ================= DOCUMENTS ================= */
 const DOCS = {
@@ -603,7 +526,7 @@ const P = {
 };
 const CH = {
  c1:{
-  kick:'第一章　學生', bar:'1954｜臺灣大學', title:'《星雲》壁報的底稿', panel:'04',
+  kick:'座號 03　陳良謀', bar:'1954｜臺灣大學', title:'《星雲》壁報的底稿', panel:'04',
   role:'1954 年的臺大歷史系學生',
   fic:'你、學長、訓導處職員是虛構角色；公文內容、人名與日期都來自國家檔案。',
   steps:[
@@ -672,14 +595,14 @@ const MCQ = {
 let CUR = null, queue = [], waiting = null, hurry = false;
 function startChapter(id){
   const c = CH[id]; CUR = {id, c};
-  show('chapter');
+  show('chapter'); window.scrollTo(0,0);
   $('#chBarTtl').textContent = c.bar;
   $('#chhead').innerHTML = `<span class="kick">${esc(c.kick)}・展板 ${c.panel}</span><h2>${fmt(c.title)}</h2><p class="who">你的角色：<b>${esc(c.role)}</b></p><p class="fic">${esc(c.fic)}</p>`;
   $('#log').innerHTML = ''; queue = c.steps.slice(); hurry=false;
   $('#tapHint').style.opacity = 1; setTimeout(()=>$('#tapHint').style.opacity=0, 6000);
   next();
 }
-$('#backRoll').onclick = ()=>{ CUR=null; queue=[]; clearTimeout(waiting); openRoll(); };
+$('#backRoll').onclick = ()=>{ CUR=null; queue=[]; if(waiting) clearTimeout(waiting.t); waiting=null; openRoll(); };
 $('#chapter').addEventListener('click', e=>{ if(e.target.closest('button,textarea,a,input')) return; hurry = true; if(waiting && waiting.fire){ const f=waiting.fire; clearTimeout(waiting.t); waiting=null; f(); } });
 
 function scrollEnd(){ const el=$('#log').lastElementChild; if(el) el.scrollIntoView({behavior: RM?'auto':'smooth', block:'end'}); }
@@ -809,7 +732,7 @@ function rollCard(){
 }
 
 /* ================= START ================= */
-if(location.hash==='#roll' || ST.seen) openRoll(); else playOpening();
+openRoll();
 </script>
 </body>
 </html>
