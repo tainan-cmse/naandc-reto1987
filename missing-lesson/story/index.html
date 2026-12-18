@@ -310,7 +310,7 @@ const PEOPLE = [
   {no:'09', name:'簡中生', sub:'高雄水產職業學校・三年級', panel:'16', ch:'c9', role:'他的同學',
    tz:'被控受同學影響閱讀課外書籍，1974 年才出獄。多年後，有罪判決才被撤銷。'}
 ];
-const READY = {c1:true};
+const READY = {c1:true, c2:true};
 const LINES = {
   start:'上課鐘響了。點一下名字，叫他（她）一聲。',
   here:'有人答「到」。繼續點下一位。',
@@ -406,7 +406,7 @@ function endCard(){
   if(!allReal){ w.innerHTML=''; return; }
   if(w.innerHTML) return;
   $('#say').textContent = LINES.done;
-  w.innerHTML = `<div class="endcard">點名簿上的「缺」，要由你來補。<br>打開檔案袋，回到那一年，讀懂檔案以後替他們補上點名。<small>試玩版先開放 03 陳良謀（展板 04），其他檔案袋整理中。</small></div>`;
+  w.innerHTML = `<div class="endcard">點名簿上的「缺」，要由你來補。<br>打開檔案袋，回到那一年，讀懂檔案以後替他們補上點名。<small>試玩版先開放 03 陳良謀（展板 04）和 05 周賢農（展板 07），其他檔案袋整理中。</small></div>`;
 }
 $('#restart').onclick = ()=>{ ST.called = {}; save(); $('#endwrap').innerHTML=''; $('#say').textContent = LINES.start; renderBook(); };
 
@@ -432,6 +432,28 @@ const DOCS = {
       trans:'……耕耘社所送……登記表內，均無該陳良謀之名字。至歷史學會所出星雲壁報一節，經向歷史系查詢，因時間過久，……詳情不明。',
       tnote:'釋文節錄，只列出能清楚辨認的字句；看不清楚的部分以「……」表示。'}
 };
+
+DOCS.f1 = {src:'img/f1.jpg', thumb:'img/f1_s.jpg', title:'父親周炳榮寫給國防部軍法局的申訴書', date:'1951 年 10 月 16 日',
+  meta:['檔號：B3750347701/0040/3132180/180','案名：傅煒亮等叛亂案','來源機關：國防部軍法局'],
+  tasks:[
+    {p:'爸爸在信裡強調兒子的年紀。找出「未滿十八歲」，點一下。', box:[.430,.085,.495,.275], label:'未滿十八歲',
+     f:'找到了：「民子周賢農現年未滿十八歲」。'},
+    {p:'爸爸希望政府怎麼處理？找出「從寬處理」。', box:[.168,.355,.234,.505], label:'從寬處理',
+     f:'找到了：「依法從寬處理，畀以自新機會」。'}
+  ],
+  after:[{box:[.520,.478,.576,.711], label:'不得而知'}],
+  trans:'具呈人周炳榮……為補呈證件，懇請迅予調卷復核，依法改判事。竊民子周賢農前因案被捕，轉解台灣保安司令部軍法處訊辦……茲聞該案業經判處民子周賢農罪刑，其內容如何，因未奉判決，不得而知。惟查民子周賢農現年未滿十八歲，平時確未參加任何匪黨組織，亦無任何犯行，因年幼無知，被人牽累……理合補呈戶籍謄本一份，備文呈請鈞長迅予調卷復核，依法從寬處理，畀以自新機會，不勝迫切感禱之至。',
+  tnote:'釋文節錄，原件沒有標點，標點為編者所加。'};
+DOCS.o1 = {src:'img/o1.jpg', thumb:'img/o1_s.jpg', title:'參謀總長呈總統的簽呈（第 2 頁）', date:'1951 年 10 月 15 日',
+  meta:['檔號：B3750347701/0040/3132180/180','案名：傅煒亮等叛亂案','來源機關：國防部軍法局'],
+  tasks:[
+    {p:'官方簽呈裡也有周賢農的名字。找出「周賢農」三個字。', box:[.108,.695,.158,.812], label:'周賢農',
+     f:'找到了：「鄭熙炳、張燦生、黃竹櫻、傅如芝、鄭詩禮、周賢農六名……」。'},
+    {p:'官方怎麼寫這六個人？找出「尚無顯著非法工作表現」。', box:[.058,.430,.108,.805], label:'尚無顯著非法工作表現',
+     f:'找到了：「雖均加入叛亂組織，尚無顯著非法工作表現」。'}
+  ],
+  trans:'（第 1 頁）……於三十九年一二月間勸誘學生即被告鄭詩禮、黃竹櫻、傅如芝、周賢農入盟，供閱匪幫書刊，實施思想訓練……\n（第 2 頁）……鄭熙炳、張燦生、黃竹櫻、傅如芝、鄭詩禮、周賢農六名，雖均加入叛亂組織，尚無顯著非法工作表現，俱……',
+  tnote:'釋文節錄，原件沒有標點，標點為編者所加。這一頁只放第 2 頁的影像。'};
 
 let V = null;
 function openViewer(id, onDone){
@@ -522,7 +544,8 @@ function missed(){
 
 /* ================= CHAPTER 1 SCRIPT ================= */
 const P = {
-  senior:{n:'學會學長', a:'學'}, clerk:{n:'訓導處職員', a:'訓'}, guide:{n:'檔案館員', a:'館'}, me:{n:'你'}
+  senior:{n:'學會學長', a:'學'}, clerk:{n:'訓導處職員', a:'訓'}, guide:{n:'檔案館員', a:'館'}, me:{n:'你'},
+  mate:{n:'同學', a:'同'}, tutor:{n:'導師', a:'導'}
 };
 const CH = {
  c1:{
@@ -566,6 +589,48 @@ const CH = {
    {k:'mc', id:'q2'},
    {k:'roll', id:'r1'}
   ]
+ },
+ c2:{
+  kick:'座號 05　周賢農', bar:'1951｜新竹中學', title:'爸爸寫的那封信', panel:'07',
+  role:'新竹中學二年級，周賢農的同班同學',
+  fic:'你、同學和導師是虛構角色；信件與簽呈的內容、人名與日期都來自國家檔案。',
+  steps:[
+   {k:'nar', t:'1950 年代初，新竹中學二年級的教室。'},
+   {k:'nar', t:'你和周賢農同班。這陣子，他的座位一直空著。'},
+   {k:'npc', p:'mate', t:'周賢農是不是生病了？好幾天沒來了。'},
+   {k:'npc', p:'mate', t:'有人說，他是被抓走的……'},
+   {k:'choice', id:'c2a', opts:[
+     {t:'下課去問導師', r:[{k:'npc',p:'tutor',t:'不要多問，專心讀你的書。'}]},
+     {t:'放學去他家看看', r:[{k:'npc',p:'mate',t:'最近還是別去他家比較好吧。'}]},
+     {t:'先不要說，大家好像都不敢提', r:[{k:'nar',t:'教室裡，沒有人再提起他的名字。'}]}
+   ], after:[
+     {k:'guide', t:'我是檔案館的館員。周賢農被捕的時候，還不滿十八歲。'},
+     {k:'guide', t:'家人能做的，就是寫信。這封信，現在保存在國家檔案裡。'}
+   ]},
+   {k:'doc', id:'f1'},
+   {k:'guide', t:'1951 年 10 月 16 日，父親周炳榮寫信給國防部軍法局。'},
+   {k:'guide', t:'他說兒子「平時確未參加任何匪黨組織，亦無任何犯行」，請求「依法從寬處理，畀以自新機會」。'},
+   {k:'guide', t:'信裡還寫著：判決的內容「因未奉判決，不得而知」。家人連兒子被判了什麼，都還不知道。'},
+   {k:'npc', p:'mate', t:'如果是你，你會為周賢農做什麼？'},
+   {k:'choice', id:'c2b', opts:[
+     {t:'也寫一封信，證明他是好學生'},
+     {t:'什麼都不做，怕被牽連'},
+     {t:'把他的課本收好，等他回來'}
+   ], after:[
+     {k:'guide', t:'在那個年代，很多人怕被牽連，只能沉默。周賢農的爸爸選擇寫信。'},
+     {k:'guide', t:'政府這邊，又是怎麼寫周賢農的？我們來看另一份檔案。'}
+   ]},
+   {k:'doc', id:'o1'},
+   {k:'guide', t:'這是參謀總長呈給總統的簽呈，日期是 1951 年 10 月 15 日，只比爸爸的信早一天。'},
+   {k:'guide', t:'簽呈的第 1 頁寫，周賢農等學生被「勸誘」「入盟」，並「供閱匪幫書刊」。'},
+   {k:'guide', t:'第 2 頁卻也寫著，他們六人「雖均加入叛亂組織，尚無顯著非法工作表現」。'},
+   {k:'guide', t:'同一個人，兩份檔案，寫法很不一樣。來比比看。'},
+   {k:'quiz', id:'z2'},
+   {k:'think', id:'k2'},
+   {k:'guide', t:'後來，周賢農被判七年。原本應在 1957 年刑滿，卻又被送到小琉球繼續關押，直到 1958 年才出獄。'},
+   {k:'guide', t:'失去的求學歲月，沒辦法重來。'},
+   {k:'roll', id:'r2'}
+  ]
  }
 };
 
@@ -582,6 +647,34 @@ const ASK = {
      {t:'《星雲》壁報的內容有問題。', can:false, why:'公文沒有寫到壁報的內容，只問了誰寫過稿。', hint:'公文裡有沒有寫出壁報的內容？'}
   ]}
  }
+};
+const QUIZ = {
+ z2:{lab:'同一件事，兩種文本', steps:[
+   {type:'sort', q:'這些話出自哪一份檔案？每一句都分分看。', labels:['父親的信','官方簽呈'], items:[
+     {t:'「現年未滿十八歲」', ans:0, why:'父親強調兒子的年紀，希望能減刑。', hint:'這句話在替周賢農求情。'},
+     {t:'「平時確未參加任何匪黨組織」', ans:0, why:'這是父親的說法。', hint:'這句話在替周賢農辯護。'},
+     {t:'「入盟，供閱匪幫書刊」', ans:1, why:'這是偵辦機關的認定。', hint:'「匪幫」是誰的用語？'},
+     {t:'「雖均加入叛亂組織，尚無顯著非法工作表現」', ans:1, why:'官方自己也寫下：他們沒有明顯的「非法工作」。', hint:'你剛剛用放大鏡在哪一份找到這句？'}
+   ]},
+   {type:'mc', q:'兩份檔案都提到周賢農有沒有參加組織。說法一樣嗎？', opts:['一樣，都說他參加了','不一樣，父親說沒有，官方說有','兩份都沒有提到'], ans:1,
+    ok:'對。同一件事，家屬和政府的說法正好相反。', no:'回頭看看剛剛分好的四句話。'},
+   {type:'mc', q:'那麼，哪一份比較可信？', opts:['官方簽呈，因為是政府寫的','父親的信，因為是家人寫的','都要再對照其他史料，才能判斷'], ans:2,
+    ok:'兩份都是真的檔案，但都只代表一方的說法。父親的信是家屬的陳述，不等於政府採納了；官方簽呈是偵辦機關的認定，也不等於查證過的事實。', no:'想想看：寫這份檔案的人，想要達成什麼？'}
+ ]}
+};
+const THINK = {
+ k2:{lab:'想一想（學習單高中第 1 題也會問）', q:'讀完兩份檔案，你覺得它們為什麼寫得這麼不一樣？', ph:'例如：父親想救兒子，政府要……', min:4,
+     fb:'每份檔案背後，都有寫的人和他的目的。讀檔案時先問：誰寫的？為什麼寫？'}
+};
+const ROLLS = {
+ r1:{ch:'c1', title:'這堂課，缺席的是什麼？', date:'1954 年 10 月 8 日', why:'臺大回覆保安司令部的查詢', place:'臺灣大學歷史系閱覽室', no:'A309200000Q/0043/3500300/050',
+     ask:'缺席的不只是一位學長。用一句話寫下：這間教室少了什麼？', ph:'例如：少了可以放心寫壁報的自由',
+     close:'當學生的文章成為調查線索，<br>校園言論也失去原有的自由。', meta:'展板 04 結語｜檔號 A309200000Q/0043/3500300/050｜案名 陳良謀叛亂案｜來源機關 國立臺灣大學',
+     task:{q:'到 04 展板，看看兩份公文之間的兩個箭頭，各寫了哪個詞？選兩個。', opts:['詢問','檢舉','回應','判決'], ans:[0,2], ok:'答對了：保安司令部「詢問」，臺灣大學「回應」。'}},
+ r2:{ch:'c2', title:'替周賢農補上點名', date:'1951 年 10 月 16 日', why:'父親寫信，請求從寬處理', place:'新竹中學二年級', no:'B3750347701/0040/3132180/180',
+     ask:'用一句話，替周賢農的座位寫下缺席原因。', ph:'例如：還不滿十八歲，就被帶離了教室',
+     close:'檔案留下父親的請求，<br>也寫下兒子被迫中斷的青春。', meta:'展板 07 結語｜檔號 B3750347701/0040/3132180/180｜案名 傅煒亮等叛亂案｜來源機關 國防部軍法局',
+     task:{q:'到 07 展板，看看主標題是哪一句？', opts:['爸爸寫了一封信，想讓兒子回家','高三那年，等不到畢業','老師正在上課，卻被帶走了'], ans:[0], ok:'答對了。'}}
 };
 const MCQ = {
  q2:{lab:'學習單　國中第 2 題', title:'寫一篇壁報，為什麼驚動保安司令部？',
@@ -632,7 +725,9 @@ function next(){
   if(s.k==='doc') return docCard(s.id);
   if(s.k==='ask3') return ask3Card(ASK[s.id]);
   if(s.k==='mc') return mcCard(MCQ[s.id]);
-  if(s.k==='roll') return rollCard();
+  if(s.k==='quiz') return quizCard(QUIZ[s.id]);
+  if(s.k==='think') return thinkCard(s.id, THINK[s.id]);
+  if(s.k==='roll') return rollCard(ROLLS[s.id]);
 }
 function card(html, cls){ const el=document.createElement('div'); el.className='card'+(cls?' '+cls:''); el.innerHTML=html; $('#log').appendChild(el); scrollEnd(); return el; }
 
@@ -657,34 +752,62 @@ function docCard(id){
     next();
   });
 }
-function ask3Card(a){
-  const el = card(`<span class="lab teal">讀檔案的三個問題</span><div class="docc" style="margin-bottom:10px"><img src="${DOCS[a.doc].thumb}" alt="" style="width:64px"><div class="dt"><b>${esc(DOCS[a.doc].title)}</b><small>${esc(DOCS[a.doc].date)}</small></div></div><div id="aq1"></div><div id="aq2"></div><div id="aq3"></div>`);
-  const mc = (host, q, done) => {
-    host.innerHTML = `<div class="step3" style="border:0;margin:0;padding:0"><h4>${fmt(q.q)}</h4><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div><div class="fbh"></div></div>`;
-    host.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      const i=+b.dataset.i, fb=host.querySelector('.fbh');
-      if(i===q.ans){ host.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.i!==q.ans) x.style.display='none'; }); b.classList.add('right'); fb.innerHTML=`<div class="fb">${fmt(q.ok)}</div>`; scrollEnd(); setTimeout(done, 500); }
-      else { b.classList.add('wrong'); b.disabled=true; fb.innerHTML=`<div class="fb no">${fmt(q.no)}</div>`; }
-    });
-    scrollEnd();
-  };
-  mc(el.querySelector('#aq1'), a.who, ()=>{
-    const h2=el.querySelector('#aq2'); h2.className='step3'; h2.style.cssText='';
-    mc(h2, a.why, ()=>{
-      const h3=el.querySelector('#aq3'); h3.className='step3';
-      h3.innerHTML = `<h4>${fmt(a.sort.q)}</h4><div class="sortlist">${a.sort.items.map((it,i)=>`<div class="si" data-i="${i}"><p>${fmt(it.t)}</p><div class="two"><button data-v="1">能證明</button><button data-v="0">不能證明</button></div><p class="why" hidden></p></div>`).join('')}</div>`;
-      let left = a.sort.items.length;
-      h3.querySelectorAll('.si').forEach(si=>{
-        const it = a.sort.items[+si.dataset.i];
-        si.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-          const v = b.dataset.v==='1'; const w = si.querySelector('.why'); w.hidden=false;
-          if(v===it.can){ si.classList.add('ok'); b.classList.add('sel'); si.querySelectorAll('button').forEach(x=>x.disabled=true); w.className='why'; w.innerHTML=fmt(it.why); left--; if(!left){ scrollEnd(); setTimeout(next, 700); } }
-          else { w.className='why no'; w.innerHTML = '再想想。'+fmt(it.hint||''); b.disabled=true; b.classList.add('nope'); }
-        });
-      });
-      scrollEnd();
+function mcStep(host, q, done, first){
+  host.innerHTML = `<h4>${fmt(q.q)}</h4><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div><div class="fbh"></div>`;
+  if(!first) host.className = 'step3';
+  host.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, fb=host.querySelector('.fbh');
+    if(i===q.ans){ host.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.i!==q.ans) x.style.display='none'; }); b.classList.add('right'); fb.innerHTML=`<div class="fb">${fmt(q.ok)}</div>`; scrollEnd(); setTimeout(done, 500); }
+    else { b.classList.add('wrong'); b.disabled=true; fb.innerHTML=`<div class="fb no">${fmt(q.no)}</div>`; }
+  });
+  scrollEnd();
+}
+function sortStep(host, st, done, first){
+  if(!first) host.className = 'step3';
+  host.innerHTML = `<h4>${fmt(st.q)}</h4><div class="sortlist">${st.items.map((it,i)=>`<div class="si" data-i="${i}"><p>${fmt(it.t)}</p><div class="two">${st.labels.map((l,k)=>`<button data-v="${k}">${esc(l)}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('')}</div>`;
+  let left = st.items.length;
+  host.querySelectorAll('.si').forEach(si=>{
+    const it = st.items[+si.dataset.i];
+    si.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const v = +b.dataset.v, w = si.querySelector('.why'); w.hidden=false;
+      if(v===it.ans){ si.classList.add('ok'); b.classList.add('sel'); si.querySelectorAll('button').forEach(x=>x.disabled=true); w.className='why'; w.innerHTML=fmt(it.why); left--; if(!left){ scrollEnd(); setTimeout(done, 700); } }
+      else { w.className='why no'; w.innerHTML='再想想。'+fmt(it.hint||''); b.disabled=true; b.classList.add('nope'); }
     });
   });
+  scrollEnd();
+}
+function ask3Card(a){
+  const d = DOCS[a.doc];
+  const el = card(`<span class="lab teal">讀檔案的三個問題</span><div class="docc" style="margin-bottom:10px"><img src="${d.thumb}" alt="" style="width:64px"><div class="dt"><b>${esc(d.title)}</b><small>${esc(d.date)}</small></div></div><div id="aq1"></div><div id="aq2"></div><div id="aq3"></div>`);
+  const sort = {q:a.sort.q, labels:['能證明','不能證明'], items:a.sort.items.map(it=>({t:it.t, ans:it.can?0:1, why:it.why, hint:it.hint}))};
+  mcStep(el.querySelector('#aq1'), a.who, ()=>{
+    mcStep(el.querySelector('#aq2'), a.why, ()=>{
+      sortStep(el.querySelector('#aq3'), sort, next);
+    });
+  }, true);
+}
+function quizCard(z){
+  const el = card(`<span class="lab teal">${esc(z.lab)}</span>${z.steps.map((_,i)=>`<div id="qz${i}"></div>`).join('')}`);
+  let i = 0;
+  const run = ()=>{
+    if(i >= z.steps.length){ setTimeout(next, 600); return; }
+    const host = el.querySelector('#qz'+i), st = z.steps[i], first = i===0; i++;
+    (st.type==='sort' ? sortStep : mcStep)(host, st, run, first);
+  };
+  run();
+}
+function thinkCard(id, k){
+  const prev = ((ST.think||{})[id]) || '';
+  const el = card(`<span class="lab yel">${esc(k.lab)}</span><h3>${fmt(k.q)}</h3><textarea maxlength="160" placeholder="${esc(k.ph)}">${esc(prev)}</textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button class="btn dark">交出</button><small class="m" style="color:var(--muted)"></small></div><div class="fbh"></div>`);
+  const b = el.querySelector('button');
+  b.onclick = ()=>{
+    const v = el.querySelector('textarea').value.trim();
+    if(v.length < (k.min||4)){ el.querySelector('.m').textContent = '再多寫幾個字。'; return; }
+    ST.think = ST.think||{}; ST.think[id] = v; save();
+    b.disabled = true; el.querySelector('textarea').readOnly = true; el.querySelector('.m').textContent = '已交';
+    el.querySelector('.fbh').innerHTML = `<div class="fb">${fmt(k.fb)}</div>`; scrollEnd(); setTimeout(next, 900);
+  };
 }
 function mcCard(q){
   const el = card(`<span class="lab">${esc(q.lab)}</span><h3>${fmt(q.title)}</h3><p style="margin:0 0 10px;font-family:var(--f-serif);font-size:16.5px;line-height:1.75">${fmt(q.lead)}</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div><div class="fbh"></div>`);
@@ -696,37 +819,38 @@ function mcCard(q){
     else { b.classList.add('wrong'); b.disabled=true; fb.innerHTML=`<div class="fb no"><b>再想想。</b>${fmt(q.bad)}</div>`; }
   });
 }
-function rollCard(){
-  const prev = (ST.roll||{}).r1 || '';
+function rollCard(R){
+  const prev = (ST.roll||{})[R.ch] || '';
   const el = card(`<span class="lab red">補點名</span>
-    <h3>這堂課，缺席的是什麼？</h3>
-    <dl class="rollrow"><dt>日期</dt><dd>1954 年 10 月 8 日</dd><dt>事由</dt><dd>臺大回覆保安司令部的查詢</dd><dt>地點</dt><dd>臺灣大學歷史系閱覽室</dd><dt>檔號</dt><dd>A309200000Q/0043/3500300/050</dd></dl>
-    <p style="margin:0 0 8px;font-size:15.5px">缺席的不只是一位學長。用一句話寫下：這間教室少了什麼？</p>
-    <textarea id="rtxt" maxlength="120" placeholder="例如：少了可以放心寫壁報的自由">${esc(prev)}</textarea>
-    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="rgo">簽到，補上點名</button><small id="rmsg" style="color:var(--muted)"></small></div>
-    <div id="rend"></div>`);
-  const go = el.querySelector('#rgo');
+    <h3>${fmt(R.title)}</h3>
+    <dl class="rollrow"><dt>日期</dt><dd>${esc(R.date)}</dd><dt>事由</dt><dd>${esc(R.why)}</dd><dt>地點</dt><dd>${esc(R.place)}</dd><dt>檔號</dt><dd>${esc(R.no)}</dd></dl>
+    <p style="margin:0 0 8px;font-size:15.5px">${fmt(R.ask)}</p>
+    <textarea class="rtxt" maxlength="120" placeholder="${esc(R.ph)}">${esc(prev)}</textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn rgo">簽到，補上點名</button><small class="rmsg" style="color:var(--muted)"></small></div>
+    <div class="rend"></div>`);
+  const go = el.querySelector('.rgo');
   go.onclick = ()=>{
-    const v = el.querySelector('#rtxt').value.trim();
-    if(v.length < 4){ el.querySelector('#rmsg').textContent='再多寫幾個字。'; return; }
-    ST.roll = ST.roll||{}; ST.roll.r1 = v; ST.done = ST.done||{}; ST.done.c1 = 1; save();
-    go.disabled = true; el.querySelector('#rtxt').readOnly = true; el.querySelector('#rmsg').textContent='';
-    el.querySelector('#rend').innerHTML = `
-      <div class="closing"><span class="bigseal">到</span>當學生的文章成為調查線索，<br>校園言論也失去原有的自由。<small>展板 04 結語｜檔號 A309200000Q/0043/3500300/050｜案名 陳良謀叛亂案｜來源機關 國立臺灣大學</small></div>
+    const v = el.querySelector('.rtxt').value.trim();
+    if(v.length < 4){ el.querySelector('.rmsg').textContent='再多寫幾個字。'; return; }
+    ST.roll = ST.roll||{}; ST.roll[R.ch] = v; ST.done = ST.done||{}; ST.done[R.ch] = 1; save();
+    go.disabled = true; el.querySelector('.rtxt').readOnly = true; el.querySelector('.rmsg').textContent='';
+    const T = R.task, multi = T.ans.length > 1;
+    el.querySelector('.rend').innerHTML = `
+      <div class="closing"><span class="bigseal">到</span>${R.close}<small>${esc(R.meta)}</small></div>
       <div class="step3"><h4>展場任務（在展場的人再做）</h4>
-        <p style="margin:0 0 4px;font-size:15px">到 04 展板，看看兩份公文之間的兩個箭頭，各寫了哪個詞？選兩個。</p>
-        <div class="chips">${['詢問','檢舉','回應','判決'].map(w=>`<button class="chip" aria-pressed="false">${w}</button>`).join('')}</div>
-        <small id="cmsg" style="color:var(--muted)"></small></div>
-      <div class="links" style="margin-top:14px"><button class="btn dark" id="toBook">回點名簿 ▸</button><a class="ghost" href="../">做線上學習單</a></div>`;
-    const chips = [...el.querySelectorAll('.chip')];
+        <p style="margin:0 0 4px;font-size:15px">${fmt(T.q)}</p>
+        <div class="chips">${T.opts.map((w,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${esc(w)}</button>`).join('')}</div>
+        <small class="cmsg" style="color:var(--muted)"></small></div>
+      <div class="links" style="margin-top:14px"><button class="btn dark toBook">回點名簿 ▸</button><a class="ghost" href="../">做線上學習單</a></div>`;
+    const chips = [...el.querySelectorAll('.chip')], m = el.querySelector('.cmsg');
     chips.forEach(c=>c.onclick=()=>{
+      if(!multi) chips.forEach(x=>{ if(x!==c) x.setAttribute('aria-pressed','false'); });
       c.setAttribute('aria-pressed', c.getAttribute('aria-pressed')!=='true');
-      const sel = chips.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.textContent);
-      const m = el.querySelector('#cmsg');
-      if(sel.length===2){ m.textContent = (sel.includes('詢問')&&sel.includes('回應')) ? '答對了：保安司令部「詢問」，臺灣大學「回應」。' : '不太對，到展板上再看一次。'; }
-      else m.textContent='';
+      const sel = chips.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>+x.dataset.i).sort();
+      if(sel.length === T.ans.length) m.textContent = (sel.join()===T.ans.slice().sort().join()) ? T.ok : '不太對，到展板上再看一次。';
+      else m.textContent = '';
     });
-    el.querySelector('#toBook').onclick = ()=>openRoll();
+    el.querySelector('.toBook').onclick = ()=>openRoll();
     scrollEnd();
   };
 }
